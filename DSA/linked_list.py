@@ -25,7 +25,7 @@ class LinkedList:
             return
 
         current = self.head
-        while current.next is not None:
+        while current.next:
             current = current.next
 
         current.next = new_node
@@ -35,7 +35,7 @@ class LinkedList:
         current = self.head
         items = []
 
-        while current is not None:
+        while current:
             items.append(str(current.data))
             current = current.next
 
@@ -45,7 +45,7 @@ class LinkedList:
     def search(self, target):
         current = self.head
 
-        while current is not None:
+        while current:
             if current.data == target:
                 return True
             current = current.next
@@ -64,7 +64,7 @@ class LinkedList:
 
         # Look one node ahead so the current node can skip the target.
         current = self.head
-        while current.next is not None:
+        while current.next:
             if current.next.data == target:
                 current.next = current.next.next
                 return
@@ -72,16 +72,16 @@ class LinkedList:
 
 
 if __name__ == "__main__":
-    linked_list = LinkedList()
+    ll = LinkedList()
 
-    linked_list.append(10)
-    linked_list.append(20)
-    linked_list.append(30)
-    linked_list.prepend(5)
-    linked_list.display()
+    ll.append(10)
+    ll.append(20)
+    ll.append(30)
+    ll.prepend(5)
+    ll.display()
 
-    print(linked_list.search(20))
-    print(linked_list.search(99))
+    print(ll.search(20))
+    print(ll.search(99))
 
-    linked_list.delete(10)
-    linked_list.display()
+    ll.delete(10)
+    ll.display()
